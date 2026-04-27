@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Search, MapPin, Bell, Sparkles } from 'lucide-react';
+import { Search, MapPin, Bell, Sparkles, Download, Smartphone } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { BusinessCard } from '@/components/business-card';
@@ -154,6 +154,48 @@ export function HomeScreen({ onSelectBusiness, onNavigateToQueue }: HomeScreenPr
             </p>
           </div>
         )}
+      </section>
+
+      {/* Download App Banner */}
+      <section className="mx-4 mt-8 mb-4">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+          className="overflow-hidden rounded-2xl bg-gradient-to-br from-primary via-primary to-accent p-5 text-primary-foreground shadow-xl shadow-primary/30"
+        >
+          <div className="flex items-center gap-4">
+            <div className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-xl bg-white/20 backdrop-blur">
+              <Smartphone className="h-7 w-7" />
+            </div>
+            <div className="flex-1">
+              <h3 className="text-lg font-bold">Baixe o App</h3>
+              <p className="text-sm opacity-90">
+                Tenha o Baixou Marcou sempre com você
+              </p>
+            </div>
+          </div>
+          <div className="mt-4 flex gap-2">
+            <a
+              href="https://play.google.com/store/apps/details?id=com.baixoumarcou"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-white/20 px-4 py-3 font-medium backdrop-blur transition-all hover:bg-white/30 active:scale-[0.98]"
+            >
+              <Download className="h-4 w-4" />
+              <span>Google Play</span>
+            </a>
+            <a
+              href="https://apps.apple.com/app/baixou-marcou/id123456789"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-white/20 px-4 py-3 font-medium backdrop-blur transition-all hover:bg-white/30 active:scale-[0.98]"
+            >
+              <Download className="h-4 w-4" />
+              <span>App Store</span>
+            </a>
+          </div>
+        </motion.div>
       </section>
     </div>
   );
